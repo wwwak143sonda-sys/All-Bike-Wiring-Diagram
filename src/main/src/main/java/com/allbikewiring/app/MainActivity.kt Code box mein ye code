@@ -1,0 +1,46 @@
+package com.allbikewiring.app
+
+import android.app.Activity
+import android.os.Bundle
+import android.graphics.Color
+import android.view.Gravity
+import android.widget.*
+
+class MainActivity : Activity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        val layout = LinearLayout(this)
+        layout.orientation = LinearLayout.VERTICAL
+        layout.setPadding(24, 30, 24, 24)
+        layout.setBackgroundColor(Color.WHITE)
+
+        val title = TextView(this)
+        title.text = "ALL BIKE WIRING DIAGRAM"
+        title.textSize = 24f
+        title.setTextColor(Color.BLACK)
+        title.gravity = Gravity.CENTER
+        layout.addView(title)
+
+        val subtitle = TextView(this)
+        subtitle.text = "Motorcycle Electrical Learning App"
+        subtitle.textSize = 15f
+        subtitle.gravity = Gravity.CENTER
+        layout.addView(subtitle)
+
+        addButton(layout, "Wiring Diagrams")
+        addButton(layout, "Relay Photos & Details")
+        addButton(layout, "Sensors Photos & Details")
+        addButton(layout, "Actuators Photos & Details")
+        addButton(layout, "+ Add New Bike / Component")
+
+        setContentView(layout)
+    }
+
+    private fun addButton(layout: LinearLayout, name: String) {
+        val button = Button(this)
+        button.text = name
+        layout.addView(button)
+    }
+}
